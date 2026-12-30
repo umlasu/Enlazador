@@ -495,6 +495,7 @@ body[data-tab=cosmos] .mq{color:#ACF3F7;opacity:.18}
         <svg id="wheel2" viewBox="0 0 400 400" aria-label="Rueda doble: tu carta y el cielo de la fecha"></svg>
         <div class="lg"><span>● Tu carta (dentro)</span><span style="color:#78D6DE">● Tránsitos (fuera)</span></div>
         <h3><svg class="ci "><use href="#i-star"/></svg>Aspectos a tu carta</h3>
+        <p class="note" style="margin-top:-4px">Un aspecto es el ángulo entre un planeta de ese día y uno de tu nacimiento: muestra cómo conversan esas dos fuerzas.</p>
         <div id="yAsp"></div>
         <h3>El cielo de ese día en tus casas</h3>
         <table class="pl"><tbody id="yTab"></tbody></table>
@@ -880,7 +881,12 @@ const ETER=['de calor: la voluntad y el entusiasmo','de vida: lo que da forma, s
 const ZOD='trop';
 const AY=t=>24.736+(t.ut/365.25)*50.29/3600;
 const zl=(l,t)=>ZOD==='sid'?((l-AY(t))%360+360)%360:l;
-const ASP=[[0,'Conjunción','intensifica'],[60,'Sextil','abre puertas en'],[90,'Cuadratura','pone a prueba'],[120,'Trígono','favorece'],[180,'Oposición','tensiona']];
+const ASP=[[0,'Conjunción','se une a'],[60,'Sextil','acompaña con suavidad'],[90,'Cuadratura','desafía'],[120,'Trígono','fluye en armonía con'],[180,'Oposición','se pone frente a']];
+const ASPM={Conjunción:'¿Cómo se mezclan estas dos fuerzas en tu vida?',Sextil:'¿Qué pequeña puerta podrías abrir aquí?',Cuadratura:'¿Qué te pide crecer en este punto?',Trígono:'¿Qué fluye con facilidad aquí y cómo podrías agradecerlo?',Oposición:'¿Qué dos partes tuyas buscan equilibrio?'};
+const ASPS={Conjunción:'que se une a él',Sextil:'que lo acompaña',Cuadratura:'que lo desafía',Trígono:'que lo armoniza',Oposición:'que se le pone enfrente'};
+const ART=n=>n==='Sol'?'El Sol':n==='Luna'?'La Luna':n;
+const PLT={Sol:'la luz y la vitalidad',Luna:'las emociones y el ánimo',Mercurio:'la palabra y las ideas',Venus:'el afecto y el disfrute',Marte:'el impulso y la acción','Júpiter':'la expansión y la confianza',Saturno:'la madurez y la estructura',Urano:'lo nuevo y lo inesperado',Neptuno:'la inspiración y la sensibilidad','Plutón':'la transformación profunda'};
+const NPT={Sol:'tu esencia, tu Yo',Luna:'tu mundo emocional',Mercurio:'tu forma de pensar y comunicar',Venus:'tu manera de amar y de valorar',Marte:'tu manera de actuar y defenderte','Júpiter':'tu fe en la vida',Saturno:'tu sentido de responsabilidad',Ascendente:'tu forma de presentarte al mundo','Medio cielo':'tu vocación'};
 let aView='n',natal=null,natalF=null;
 // ---------- buscador de ciudades ----------
 let CITY=null,CTZ=[],cityLoading=null;
@@ -977,10 +983,10 @@ function rYear(){
   $('yTit').textContent=(natal.nm?natal.nm+' · tránsitos':'Tránsitos')+' del '+pd(f).toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+', '+h;
   const card=(n,i)=>{const h1=house(trP[i].l),h2=house(laP[i].l);return`<div class="yr"><b>${trP[i].g} ${n} · ${TEMA[n]}</b><br>Ese día está en tu casa ${h1}: ${CASA[h1-1]}.${h2!==h1?` En los 12 meses siguientes llega a tu casa ${h2}: ${CASA[h2-1]}.`:''}</div>`};
   const sunA=aspList(trP,[{n:'Sol',l:nP[0].l}],[0,1,2,3,4,5,6,7,8,9]);
-  $('yCards').innerHTML=kidNote(pd(f).getTime())+`<div class="yr"><b>☽${VS} Luna en tu casa ${house(trP[1].l)}</b><br>Las fuerzas formativas y el ánimo del día se mueven en ${CASA[house(trP[1].l)-1]}.</div>`+card('Júpiter',5)+card('Saturno',6)+`<div class="yr"><b>☉${VS} Tu Yo (Sol natal)</b><br>Ese día recibe: ${sunA.map(x=>`${x.tn} en ${x.an.toLowerCase()}`).join(', ')||'ningún aspecto exacto'}.</div>`;
+  $('yCards').innerHTML=kidNote(pd(f).getTime())+`<div class="yr"><b>☽${VS} Luna en tu casa ${house(trP[1].l)}</b><br>Las fuerzas formativas y el ánimo del día se mueven en ${CASA[house(trP[1].l)-1]}.</div>`+card('Júpiter',5)+card('Saturno',6)+`<div class="yr"><b>☉${VS} Tu Yo (Sol natal)</b><br>${sunA.length?`Ese día lo acompañan ${(a=>a.length<2?a[0]:a.slice(0,-1).join('; ')+' y '+a[a.length-1])(sunA.map(x=>`${ART(x.tn).replace(/^E/,'e').replace(/^La /,'la ')}, ${ASPS[x.an]}`))}.`:'Ese día tu Sol natal no recibe aspectos exactos.'}</div>`;
   const tgt=[...nP.slice(0,7),{n:'Ascendente',l:nAsc},{n:'Medio cielo',l:nMc}];
   const L=aspList(trP,tgt,[0,1,2,3,4,5,6,7,8,9]);
-  $('yAsp').innerHTML=L.length?L.map(x=>`<div class="asp"><i>${x.an}</i><span><b>${x.tn}</b> ${x.verb} tu <b>${x.nn}</b> natal (orbe ${x.orb.toFixed(1)}°)${TEMA[x.tn]?' · '+TEMA[x.tn]:''}.</span></div>`).join(''):'<p class="note">Sin aspectos exactos ese día.</p>';
+  $('yAsp').innerHTML=L.length?L.slice(0,8).map(x=>`<div class="yr"><b>${ART(x.tn)} y tu ${x.nn} · ${x.an.toLowerCase()}</b><br>${ART(x.tn)}, que trae ${PLT[x.tn]}, ${x.verb} ${NPT[x.nn]}.<br><i>${ASPM[x.an]}</i></div>`).join(''):'<p class="note">Sin aspectos exactos ese día.</p>';
   $('yTab').innerHTML=trP.map(p=>`<tr><td class="g">${p.g}</td><td><b>${p.n}</b></td><td>${GS[sgn(p.l)]} ${SIGNOS[sgn(p.l)]} ${deg(p.l)}</td><td class="meta">Tu casa ${house(p.l)}</td></tr>`).join('');
   $('wheel2').innerHTML=wheel(nP,nAsc,trP);
 }
