@@ -449,10 +449,10 @@ body[data-tab=cosmos] .mq{color:#ACF3F7;opacity:.18}
     <div class="hair" id="hairDay" hidden></div>
 
     <h3><svg class="ci "><use href="#i-planet"/></svg>Carta astral</h3>
-    <details class="zexp"><summary>Zodiaco de las constelaciones</summary>
-      <p>Esta carta mira el cielo real: en qué constelación estaba de verdad cada planeta, frente a las estrellas, cuando naciste. Es el zodiaco que usa la astrología antroposófica (Rudolf Steiner, Willi Sucher, Robert Powell).</p>
-      <p>Los horóscopos comunes usan otro zodiaco, que empieza a contar en el equinoccio de marzo. Como el eje de la Tierra gira muy despacio (la precesión), ese punto se ha ido corriendo y hoy va unos 25° por detrás de las estrellas. Por eso aquí tu Sol, tu Luna o tu ascendente pueden caer un signo antes de lo que dice un horóscopo.</p>
-      <p>Las constelaciones en el cielo no miden lo mismo. Aquí se toman como doce partes iguales de 30°, alineadas con las estrellas, como hace Powell.</p>
+    <details class="zexp"><summary>Signos y constelaciones</summary>
+      <p>Esta carta usa los signos que todos conocen: el zodiaco que empieza a contar en el equinoccio de marzo, el mismo de los horóscopos.</p>
+      <p>La astrología antroposófica (Rudolf Steiner, Willi Sucher, Robert Powell) también mira las constelaciones reales. Por la precesión, el giro lentísimo del eje de la Tierra, hoy las estrellas van unos 25° corridas respecto a los signos. Por eso, vistos en el cielo, los planetas suelen estar en la constelación anterior.</p>
+      <p>Las dos miradas se complementan: el signo habla del ritmo de las estaciones; la constelación, de las estrellas que hay detrás. Debajo de tu carta verás también dónde estaban tu Sol, tu Luna y tu ascendente en las constelaciones.</p>
     </details>
     <div class="seg" id="aSeg" style="border-color:#ACF3F7;margin-bottom:12px"><button type="button" data-v="n" class="on"><svg class="ci sm"><use href="#i-star"/></svg>Mi carta</button><button type="button" data-v="y"><svg class="ci sm"><use href="#i-planet"/></svg>Tránsitos</button><button type="button" data-v="r"><svg class="ci sm"><use href="#i-sun"/></svg>Revolución solar</button><button type="button" data-v="p"><svg class="ci sm"><use href="#i-spark"/></svg>Tu año</button><button type="button" data-v="b"><svg class="ci sm"><use href="#i-moon"/></svg>Mirada antroposófica</button></div>
     <style>#aSeg button.on{background:#ACF3F7;color:#3A2842}.zexp{background:rgba(172,243,247,.08);border:1px solid #78D6DE;border-radius:14px;padding:10px 14px;margin:0 0 12px;color:#D5F9FB;font-size:14px;line-height:1.5}.zexp summary{cursor:pointer;font-weight:600;color:#ACF3F7}.zexp p{margin:8px 0 0}.zsel{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:14px;color:#D5F9FB}.zsel .seg{flex:1;border-color:#78D6DE}.zsel .seg button{min-height:38px;color:#F2FCFD;font-size:14px}.zsel .seg button.on{background:#78D6DE;color:#3A2842}#aSeg{flex-wrap:wrap}#aSeg button{color:#F2FCFD;flex:1 1 45%}#aSeg button[data-v=b]{flex-basis:100%}
@@ -475,7 +475,7 @@ body[data-tab=cosmos] .mq{color:#ACF3F7;opacity:.18}
       <table class="pl"><tbody id="plTab"></tbody></table>
       <h3><svg class="ci "><use href="#i-sun"/></svg>Elementos y éteres</h3><div id="elems"></div>
       <h3><svg class="ci "><use href="#i-star"/></svg>Estelios natales</h3><p class="note" style="margin-top:-4px">Un estelio es la reunión de tres o más planetas en un mismo signo.</p><div id="nStel"></div>
-      <p class="note" id="cNote"></p>
+      <div id="cKid"></div><p class="note" id="cNote"></p><p class="note" id="cSid"></p>
     </div>
     </div>
     <div id="vYear" hidden>
@@ -816,7 +816,7 @@ const VS='\uFE0E';
 const SIGNOS=['Aries','Tauro','Géminis','Cáncer','Leo','Virgo','Libra','Escorpio','Sagitario','Capricornio','Acuario','Piscis'];
 const GS=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'].map(g=>g+VS);
 const ELEM=['Fuego','Tierra','Aire','Agua'];
-const RASGO=['impulso, valentía y ganas de empezar','calma, constancia y gusto por lo seguro','curiosidad, palabra rápida y versatilidad','sensibilidad, memoria y cuidado de los suyos','brillo, generosidad y orgullo','orden, detalle y afán de mejorar','equilibrio, trato amable y sentido estético','intensidad, intuición y profundidad','optimismo, aventura y búsqueda de sentido','ambición, disciplina y paciencia','independencia, ideas nuevas y amistad','imaginación, empatía y mundo interior'];
+const RASGO=['impulso, valentía y ganas de empezar','calma, constancia y gusto por lo seguro','curiosidad, palabra rápida y versatilidad','sensibilidad, memoria y cuidado de los suyos','brillo, generosidad y calidez','orden, detalle y afán de mejorar','equilibrio, trato amable y sentido estético','intensidad, intuición y profundidad','optimismo, aventura y búsqueda de sentido','ambición, disciplina y paciencia','independencia, ideas nuevas y amistad','imaginación, empatía y mundo interior'];
 const PL=[['Sun','Sol','☉'],['Moon','Luna','☽'],['Mercury','Mercurio','☿'],['Venus','Venus','♀'],['Mars','Marte','♂'],['Jupiter','Júpiter','♃'],['Saturn','Saturno','♄'],['Uranus','Urano','♅'],['Neptune','Neptuno','♆'],['Pluto','Plutón','♇']];
 const CIUDADES=[['Bogotá',4.711,-74.072,-5],['Medellín',6.244,-75.581,-5],['Cali',3.452,-76.532,-5],['Barranquilla',10.964,-74.796,-5],['Cartagena',10.391,-75.479,-5],['Bucaramanga',7.119,-73.123,-5],['Pereira',4.813,-75.696,-5],['Manizales',5.07,-75.513,-5],['Cúcuta',7.894,-72.508,-5],['Ibagué',4.438,-75.232,-5],['Santa Marta',11.24,-74.199,-5],['Villavicencio',4.142,-73.627,-5],['Quito',-0.18,-78.467,-5],['Lima',-12.046,-77.043,-5],['Caracas',10.48,-66.904,-4],['Ciudad de México',19.433,-99.133,-6],['Madrid',40.417,-3.704,1],['Otra (manual)',null,null,null]];
 const A=()=>window.Astronomy;
@@ -872,12 +872,12 @@ $('cal').addEventListener('click',e=>{const c=e.target.closest('[data-cd]');if(!
   $('hairDay').hidden=false;$('hairDay').innerHTML=`<b class="r${r.r}">${dt.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'})} · ${RICON[r.r]} ${RLAB[r.r]}</b><br>${phaseName(m.a)}, ${Math.round(m.ill*100)}% iluminada. ${esc(r.txt)}`});
 
 // carta astral
-const CASA=['tu imagen, tu cuerpo y cómo empiezas las cosas','tu dinero propio, ingresos y lo que valoras','comunicación, estudios cortos, trámites y hermanos','hogar, familia y raíces','amor, creatividad, disfrute e hijos','trabajo diario, rutinas y salud','pareja, socios y acuerdos','dinero compartido, deudas, herencias y transformaciones','viajes, estudios superiores y creencias','carrera, metas públicas y reputación','amistades, redes y proyectos colectivos','descanso, mundo interior y cierre de ciclos'];
+const CASA=['tu presencia, tu cuerpo y la forma en que inicias','tus dones, tus talentos y la abundancia que fluye hacia ti','la palabra, el aprendizaje y los lazos cercanos','el hogar, las raíces y la pertenencia','la alegría, la creatividad y el juego','el cuidado diario, el servicio y los ritmos del cuerpo','los encuentros, los vínculos y el otro como espejo','lo que se comparte, la confianza y la transformación interior','la búsqueda de sentido, los viajes y el horizonte','la vocación y lo que ofreces al mundo','la amistad, la comunidad y los sueños compartidos','el silencio, la vida interior y el cierre de ciclos'];
 const TEMA={Júpiter:'la sabiduría que amplía la mirada',Saturno:'la memoria, la conciencia y la maduración',Urano:'impulsos de época y despertar',Neptuno:'disolución de formas e inspiración',Plutón:'metamorfosis profunda',Marte:'la palabra y la fuerza de la acción'};
 const SENT=['del Yo, que percibe al otro como ser','del pensamiento','de la palabra','del oído','del calor','de la vista','del gusto','del olfato','del equilibrio','del movimiento propio','de la vida','del tacto'];
 const VIRT=[['la devoción','la fuerza de sacrificio'],['el equilibrio interior','el progreso'],['la perseverancia','la fidelidad'],['el desinterés','la catarsis'],['la compasión','la libertad'],['la cortesía','el tacto del corazón'],['la satisfacción','la serenidad'],['la paciencia','la comprensión'],['el dominio de la palabra','el sentimiento de verdad'],['el valor','la fuerza redentora'],['la discreción','la fuerza meditativa'],['la magnanimidad','el amor']];
 const ETER=['de calor: la voluntad y el entusiasmo','de vida: lo que da forma, sostiene y hace crecer','de luz: la claridad del pensar','químico o del sonido: el sentir, el ritmo y la relación'];
-const ZOD='sid';
+const ZOD='trop';
 const AY=t=>24.736+(t.ut/365.25)*50.29/3600;
 const zl=(l,t)=>ZOD==='sid'?((l-AY(t))%360+360)%360:l;
 const ASP=[[0,'Conjunción','intensifica'],[60,'Sextil','abre puertas en'],[90,'Cuadratura','pone a prueba'],[120,'Trígono','favorece'],[180,'Oposición','tensiona']];
@@ -939,7 +939,7 @@ function computeT(t,lat,lon){
   const e=(23.4392911-0.0130042*t.tt/36525)*Math.PI/180,th=(((A().SiderealTime(t)*15+lon)%360)+360)%360*Math.PI/180,ph=lat*Math.PI/180;
   const asc=((Math.atan2(Math.cos(th),-(Math.sin(th)*Math.cos(e)+Math.tan(ph)*Math.sin(e)))*180/Math.PI)+360)%360;
   const mc=((Math.atan2(Math.sin(th),Math.cos(th)*Math.cos(e))*180/Math.PI)+360)%360;
-  return{pos,asc:zl(asc,t),mc:zl(mc,t),ascT:asc};
+  return{pos,asc:zl(asc,t),mc:zl(mc,t),ascT:asc,mcT:mc};
 }
 sub('fAstro',()=>calcChart(true));
 function calcChart(save){
@@ -949,8 +949,8 @@ function calcChart(save){
   if(!f||!h||!P||isNaN(P.lat)||isNaN(P.lon)){if(save)toast(P?'Completa fecha y hora':'Elige tu ciudad de la lista');return}
   const lat=P.lat,lon=P.lon,tz=offLocal(P,f,h);if(tz==null||isNaN(tz)){if(save)toast('Falta la diferencia horaria');return}
   if(man)PLC.a=P;placeInfo('a');
-  const{pos,asc,mc,ascT}=compute(f,h,lat,lon,tz),as=sgn(asc),nm=$('aNom').value.trim();
-  natal={pos,asc,mc,nm,ascT};natalF=f;
+  const{pos,asc,mc,ascT,mcT}=compute(f,h,lat,lon,tz),as=sgn(asc),nm=$('aNom').value.trim();
+  natal={pos,asc,mc,nm,ascT,mcT};natalF=f;
   $('chart').hidden=false;$('natEmpty').hidden=true;
   $('cTit').textContent=(nm?nm+' · ':'Mi carta · ')+pd(f).toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'})+', '+h;
   const sun=sgn(pos[0].l),moon=sgn(pos[1].l);
@@ -961,6 +961,7 @@ function calcChart(save){
   $('elems').innerHTML=cnt.map((c,i)=>`<div class="cat"><span>${ELEM[i]}</span><div class="bar"><i style="width:${c/11*100}%;background:#ACF3F7"></i></div><b>${c}</b></div>`).join('');
   rNatStel(pos,asc);
   $('cNote').innerHTML=`<b>Tu Sol en ${SIGNOS[sun]}.</b> El Yo, tu centro espiritual, se expresa a través de esta región del zodiaco, que Steiner relaciona con el sentido ${SENT[sun]}. Su virtud es ${VIRT[sun][0]}, que con el tiempo madura en ${VIRT[sun][1]}.<br><br><b>Tu Luna en ${SIGNOS[moon]}.</b> Tus fuerzas formativas, lo que traes y lo que se volvió hábito, tienen el tono de ${RASGO[moon]}. Es el suelo conocido desde el que puedes crecer.<br><br><b>Tu Ascendente en ${SIGNOS[as]}.</b> Es la puerta por la que llegaste al mundo: te muestras con ${RASGO[as]}.<br><br><b>Predomina ${ELEM[cnt.indexOf(mx)].toLowerCase()}</b>, ligado al éter ${ETER[cnt.indexOf(mx)]}.`;
+  {const tb=A().MakeTime(new Date(birthMs()??Date.now())),sd=l=>sgn(((l-AY(tb))%360+360)%360);$('cSid').innerHTML=`<b>En las constelaciones:</b> Sol en ${SIGNOS[sd(pos[0].lt)]}, Luna en ${SIGNOS[sd(pos[1].lt)]} y ascendente en ${SIGNOS[sd(ascT)]}.`;$('cKid').innerHTML=kidNote(Date.now())}
   $('wheel').innerHTML=wheel(pos,asc,null);
   if(save){const c=items.find(x=>x.k==='astro')||{id:'astro',k:'astro'};put({...c,nm,f,h,place:P,lat,lon,tz});toast('Carta guardada')}
   if(aView==='y')rYear();if(aView==='r')rRev();if(aView==='p')rAnio();if(aView==='b')rBio();
@@ -970,16 +971,18 @@ function rYear(){
   rTd();
   const P=PLC.y||BOG,f=$('trF').value||today(),h=$('trH').value||'12:00';placeInfo('y');
   const[yy,mm,dd]=f.split('-').map(Number),f2=`${yy+1}-${pad(mm)}-${pad(dd)}`,tr=compute(f,h,P.lat,P.lon,offLocal(P,f,h)),later=compute(f2,h,P.lat,P.lon,offLocal(P,f2,h));
-  const as=sgn(natal.asc),house=l=>((sgn(l)-as+12)%12)+1;
+  // tránsitos en zodiaco tropical: tránsitos y carta natal en el mismo marco
+  const TR=x=>x.map(p=>({...p,l:p.lt})),trP=TR(tr.pos),laP=TR(later.pos),nP=TR(natal.pos),nAsc=natal.ascT,nMc=natal.mcT;
+  const as=sgn(nAsc),house=l=>((sgn(l)-as+12)%12)+1;
   $('yTit').textContent=(natal.nm?natal.nm+' · tránsitos':'Tránsitos')+' del '+pd(f).toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+', '+h;
-  const card=(n,i)=>{const h1=house(tr.pos[i].l),h2=house(later.pos[i].l);return`<div class="yr"><b>${tr.pos[i].g} ${n} · ${TEMA[n]}</b><br>Ese día está en tu casa ${h1}: ${CASA[h1-1]}.${h2!==h1?` En los 12 meses siguientes llega a tu casa ${h2}: ${CASA[h2-1]}.`:''}</div>`};
-  const sunA=aspList(tr.pos,[{n:'Sol',l:natal.pos[0].l}],[0,1,2,3,4,5,6,7,8,9]);
-  $('yCards').innerHTML=`<div class="yr"><b>☽${VS} Luna en tu casa ${house(tr.pos[1].l)}</b><br>Las fuerzas formativas y el ánimo del día se mueven en ${CASA[house(tr.pos[1].l)-1]}.</div>`+card('Júpiter',5)+card('Saturno',6)+`<div class="yr"><b>☉${VS} Tu Yo (Sol natal)</b><br>Ese día recibe: ${sunA.map(x=>`${x.tn} en ${x.an.toLowerCase()}`).join(', ')||'ningún aspecto exacto'}.</div>`;
-  const tgt=[...natal.pos.slice(0,7),{n:'Ascendente',l:natal.asc},{n:'Medio cielo',l:natal.mc}];
-  const L=aspList(tr.pos,tgt,[0,1,2,3,4,5,6,7,8,9]);
+  const card=(n,i)=>{const h1=house(trP[i].l),h2=house(laP[i].l);return`<div class="yr"><b>${trP[i].g} ${n} · ${TEMA[n]}</b><br>Ese día está en tu casa ${h1}: ${CASA[h1-1]}.${h2!==h1?` En los 12 meses siguientes llega a tu casa ${h2}: ${CASA[h2-1]}.`:''}</div>`};
+  const sunA=aspList(trP,[{n:'Sol',l:nP[0].l}],[0,1,2,3,4,5,6,7,8,9]);
+  $('yCards').innerHTML=kidNote(pd(f).getTime())+`<div class="yr"><b>☽${VS} Luna en tu casa ${house(trP[1].l)}</b><br>Las fuerzas formativas y el ánimo del día se mueven en ${CASA[house(trP[1].l)-1]}.</div>`+card('Júpiter',5)+card('Saturno',6)+`<div class="yr"><b>☉${VS} Tu Yo (Sol natal)</b><br>Ese día recibe: ${sunA.map(x=>`${x.tn} en ${x.an.toLowerCase()}`).join(', ')||'ningún aspecto exacto'}.</div>`;
+  const tgt=[...nP.slice(0,7),{n:'Ascendente',l:nAsc},{n:'Medio cielo',l:nMc}];
+  const L=aspList(trP,tgt,[0,1,2,3,4,5,6,7,8,9]);
   $('yAsp').innerHTML=L.length?L.map(x=>`<div class="asp"><i>${x.an}</i><span><b>${x.tn}</b> ${x.verb} tu <b>${x.nn}</b> natal (orbe ${x.orb.toFixed(1)}°)${TEMA[x.tn]?' · '+TEMA[x.tn]:''}.</span></div>`).join(''):'<p class="note">Sin aspectos exactos ese día.</p>';
-  $('yTab').innerHTML=tr.pos.map(p=>`<tr><td class="g">${p.g}</td><td><b>${p.n}</b></td><td>${GS[sgn(p.l)]} ${SIGNOS[sgn(p.l)]} ${deg(p.l)}</td><td class="meta">Tu casa ${house(p.l)}</td></tr>`).join('');
-  $('wheel2').innerHTML=wheel(natal.pos,natal.asc,tr.pos);
+  $('yTab').innerHTML=trP.map(p=>`<tr><td class="g">${p.g}</td><td><b>${p.n}</b></td><td>${GS[sgn(p.l)]} ${SIGNOS[sgn(p.l)]} ${deg(p.l)}</td><td class="meta">Tu casa ${house(p.l)}</td></tr>`).join('');
+  $('wheel2').innerHTML=wheel(nP,nAsc,trP);
 }
 function rRev(){
   const ok=!!natal&&!!A();$('rEmpty').hidden=ok;$('rBody').hidden=!ok;if(!ok)return;
@@ -994,7 +997,7 @@ function rRev(){
   $('rWhen').textContent=`Empieza el ${loc.getUTCDate()} de ${loc.toLocaleDateString('es-CO',{month:'long',timeZone:'UTC'})} de ${loc.getUTCFullYear()} a las ${pad(loc.getUTCHours())}:${pad(loc.getUTCMinutes())} (hora local de ${P.n}, ${fmtOff(rOff)}).`;
   const sh=rh(rv.pos[0].l),mh=rh(rv.pos[1].l);
   $('rBig').innerHTML=[['Ascendente del año',ras,'El tono del año'],['Luna del año',sgn(rv.pos[1].l),'Lo emocional'],['Sol en casa',sgn(rv.pos[0].l),'Casa '+sh]].map(([k,si,lab])=>`<div><span>${k}</span><i>${GS[si]}</i><b>${SIGNOS[si]}</b><span>${lab}</span></div>`).join('');
-  $('rCards').innerHTML=`<div class="yr"><b>El Yo este año · Sol en casa ${sh}</b><br>Tu centro espiritual trabaja sobre todo en ${CASA[sh-1]}.</div><div class="yr"><b>Fuerzas de vida · Luna en casa ${mh}</b><br>Hábitos, cuerpo y vida anímica se mueven en ${CASA[mh-1]}.</div><div class="yr"><b>Ascendente ${SIGNOS[ras]} en tu casa natal ${nh(rv.asc)}</b><br>La puerta del año: te presentas con ${RASGO[ras]}. La virtud a cultivar es ${VIRT[ras][0]}, que madura en ${VIRT[ras][1]}. El escenario principal es ${CASA[nh(rv.asc)-1]}.</div><div class="yr"><b>${rv.pos[5].g} Júpiter en casa ${rh(rv.pos[5].l)} · ${rv.pos[6].g} Saturno en casa ${rh(rv.pos[6].l)}</b><br>La sabiduría crece en ${CASA[rh(rv.pos[5].l)-1]}; la memoria y la conciencia piden madurar en ${CASA[rh(rv.pos[6].l)-1]}.</div>`;
+  $('rCards').innerHTML=kidNote(t.date.getTime())+`<div class="yr"><b>El Yo este año · Sol en casa ${sh}</b><br>Tu centro espiritual trabaja sobre todo en ${CASA[sh-1]}.</div><div class="yr"><b>Fuerzas de vida · Luna en casa ${mh}</b><br>Hábitos, cuerpo y vida anímica se mueven en ${CASA[mh-1]}.</div><div class="yr"><b>Ascendente ${SIGNOS[ras]} en tu casa natal ${nh(rv.asc)}</b><br>La puerta del año: te presentas con ${RASGO[ras]}. La virtud a cultivar es ${VIRT[ras][0]}, que madura en ${VIRT[ras][1]}. El escenario principal es ${CASA[nh(rv.asc)-1]}.</div><div class="yr"><b>${rv.pos[5].g} Júpiter en casa ${rh(rv.pos[5].l)} · ${rv.pos[6].g} Saturno en casa ${rh(rv.pos[6].l)}</b><br>La sabiduría crece en ${CASA[rh(rv.pos[5].l)-1]}; la memoria y la conciencia piden madurar en ${CASA[rh(rv.pos[6].l)-1]}.</div>`;
   $('rTab').innerHTML=rv.pos.map(p=>`<tr><td class="g">${p.g}</td><td><b>${p.n}</b></td><td>${GS[sgn(p.l)]} ${SIGNOS[sgn(p.l)]} ${deg(p.l)}</td><td class="meta">Casa ${rh(p.l)}</td></tr>`).join('')+`<tr><td class="g">AC</td><td><b>Ascendente</b></td><td>${GS[ras]} ${SIGNOS[ras]} ${deg(rv.asc)}</td><td></td></tr>`;
   $('wheel3').innerHTML=wheel(rv.pos,rv.asc,null);
 }
@@ -1032,14 +1035,14 @@ function rAnio(){
   const bm=birthMs(),mid=Date.UTC(Y,6,1),ageM=bm?(mid-bm)/(365.2425*864e5):null,si=ageM==null?-1:SEPT.findIndex((x,i)=>ageM>=x[0]&&(i===SEPT.length-1?ageM<63:ageM<SEPT[i+1][0]));
   const sw=bm?SEPT.find(x=>{const ms=bm+x[0]*365.2425*864e5;return x[0]>0&&ms>=Date.UTC(Y,0,1)&&ms<Date.UTC(Y+1,0,1)}):null;
   const swI=sw?SEPT.indexOf(sw):-1;const septTxt=sw?`Este año cruzas el umbral de un septenio: hacia el ${fdm(new Date(bm+sw[0]*365.2425*864e5))} dejas ${SEPT[swI-1][2]} (${SEPT[swI-1][3].toLowerCase()}) y entras en ${sw[2]} (${sw[3].toLowerCase()}). `:si>=0?`Vives este año en tu septenio de ${SEPT[si][2]} (${SEPT[si][3].toLowerCase()}). `:'';
-  $('pSum').innerHTML=`<div class="yr" style="border:1.5px solid #ACF3F7"><b>Tu ${Y} desde la mirada antroposófica</b><br>${septTxt}Los ámbitos de tu biografía que más se mueven son ${(()=>{const L=top.map(([w,h])=>`<b>${CASA[h-1]}</b> (casa ${h})`);return L.slice(0,-1).join('; ')+' y '+L[L.length-1]})()}. Júpiter, la sabiduría del pensar, ilumina ${CASA[house(jk)-1]}. Saturno, la memoria y la conciencia, pide madurar en ${CASA[house(sk)-1]}. ${st.length?`Hay ${st.length} estelio${st.length>1?'s':''}: momentos en que las fuerzas del cielo se concentran en una sola región.`:'No hay estelios fuertes: un año de ritmo más parejo.'}</div>`;
+  $('pSum').innerHTML=kidNote(Date.UTC(Y,6,1))+`<div class="yr" style="border:1.5px solid #ACF3F7"><b>Tu ${Y} desde la mirada antroposófica</b><br>${septTxt}Los ámbitos de tu biografía que más se mueven son ${(()=>{const L=top.map(([w,h])=>`<b>${CASA[h-1]}</b> (casa ${h})`);return L.slice(0,-1).join('; ')+' y '+L[L.length-1]})()}. Júpiter, la sabiduría del pensar, ilumina ${CASA[house(jk)-1]}. Saturno, la memoria y la conciencia, pide madurar en ${CASA[house(sk)-1]}. ${st.length?`Hay ${st.length} estelio${st.length>1?'s':''}: momentos en que las fuerzas del cielo se concentran en una sola región.`:'No hay estelios fuertes: un año de ritmo más parejo.'}</div>`;
   const pk=(arr,i)=>arr[i%arr.length];
   $('pStel').innerHTML=st.length?st.map(([k,r],i)=>{const h=house(k),ps=esc(joinY([...r.p])),slow=[...r.p].filter(x=>SLOW.includes(x)),ni=natIn(k),nl=joinY(ni),pl=ni.length>1;
     const o=pk([`Se reúnen ${ps}.`,`Coinciden ${ps}.`,`${ps} se juntan en este signo.`,`Confluyen ${ps}.`],i);
     const f=pk([`El foco cae en ${CASA[h-1]}, con un aire de ${RASGO[k]}.`,`La atención va hacia ${CASA[h-1]}, teñida de ${RASGO[k]}.`,`Se activa el ámbito de ${CASA[h-1]}, marcado por ${RASGO[k]}.`,`El escenario es ${CASA[h-1]}, con matices de ${RASGO[k]}.`],i+1);
     const v=pk([`Despierta el sentido ${SENT[k]} y propone cultivar ${VIRT[k][0]}.`,`Aviva el sentido ${SENT[k]}; la virtud que acompaña es ${VIRT[k][0]}.`,`Invita a afinar el sentido ${SENT[k]} practicando ${VIRT[k][0]}.`],i+2);
-    const d=slow.length>=2?pk([` ${joinY(slow)} le dan peso: es un proceso de fondo que deja huella.`,` Con ${joinY(slow)} de por medio, lo iniciado seguirá obrando mucho después.`],i):slow.length?pk([` ${slow[0]} hace que siga resonando tras estas semanas.`,` La presencia de ${slow[0]} lo prolonga más allá de las fechas.`],i):pk([' Dura poco: buena ventana para dar un paso concreto.',' Es un pico breve, ideal para tomar iniciativa.',' Unas semanas intensas para actuar sin demora.'],i);
-    const n=ni.length?pk([` Además roza ${pl?'tus':'tu'} ${nl} ${pl?'natales':'natal'}: lo vivirás de cerca.`,` Toca ${pl?'tus':'tu'} ${nl} de nacimiento, por eso será muy personal.`],i):'';
+    const d=slow.length>=2?pk([` ${joinY(slow)} le dan hondura: es un proceso de fondo.`,` Con ${joinY(slow)} de por medio, lo iniciado seguirá obrando mucho después.`],i):slow.length?pk([` ${slow[0]} hace que siga resonando tras estas semanas.`,` La presencia de ${slow[0]} lo prolonga más allá de las fechas.`],i):pk([' Es un tiempo breve, propicio para sembrar una intención.',' Unas semanas para escuchar lo que quiere nacer.',' Un momento corto para observar lo que se mueve por dentro.'],i);
+    const n=ni.length?pk([` Además roza ${pl?'tus':'tu'} ${nl} ${pl?'natales':'natal'}: puede sentirse cercano.`,` Toca ${pl?'tus':'tu'} ${nl} de nacimiento: quizá lo sientas de manera personal.`],i):'';
     return`<div class="yr"><b>${GS[k]} ${r.per.map(([a,b])=>`${fdm(new Date(a))} – ${fdm(new Date(b))}`).join(' y ')} · ${SIGNOS[k]} · tu casa ${h}</b><br>${o} ${f} ${v}${d}${n}</div>`}).join(''):'<p class="note">No hay estelios este año.</p>';
   const ev=[];let e=A().SearchGlobalSolarEclipse(A().MakeTime(new Date(Date.UTC(Y,0,1))));
   while(e.peak.date.getTime()<Date.UTC(Y+1,0,1)){ev.push(['Sol',e.kind,e.peak,sgn(zl(A().Ecliptic(A().GeoVector('Sun',e.peak,true)).elon,e.peak))]);e=A().NextGlobalSolarEclipse(e.peak)}
@@ -1064,6 +1067,7 @@ const SEPT=[
  [42,'♂','Marte','La fuerza de lo esencial','Comienza la segunda mitad de la vida: la energía se pone al servicio de lo que de verdad importa, con iniciativa madura.'],
  [49,'♃','Júpiter','La sabiduría','Se amplía la mirada: la experiencia se convierte en criterio para orientar y acompañar a otros.'],
  [56,'♄','Saturno','La esencia','Tiempo de memoria y de balance: soltar lo accesorio y quedarse con lo esencial de la propia vida.']];
+const kidNote=ms=>{const b=birthMs();if(!b)return'';const a=(ms-b)/(365.2425*864e5);return a<14?`<p class="note" style="margin:0 0 10px">${a<7?'En la primera infancia':'En la niñez'}, estas fuerzas se viven a través del juego, el cuidado y el entorno. Esta lectura es una guía para quienes acompañan a ${natal&&natal.nm?esc(natal.nm):'esta niña o este niño'}, no un pronóstico.</p>`:''};
 const birthMs=()=>{if(!natalF)return null;const[y,m,d]=natalF.split('-').map(Number);return Date.UTC(y,m-1,d,12)};
 const fLarga=ms=>new Date(ms).toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
 function satReturns(b){const out=[],nat=natal.pos[6].lt,lon=ms=>A().Ecliptic(A().GeoVector('Saturn',A().MakeTime(new Date(ms)),true)).elon,dif=ms=>((lon(ms)-nat+540)%360)-180;
